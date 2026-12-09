@@ -1,0 +1,14 @@
+\begin{table}
+\caption{Descriptive student training bootstrap (10 repeats; fixed validation set).}
+\label{tab:stability}
+\begin{tabular}{llrrrr}
+\toprule
+Dataset & Family & RMSE mean & RMSE SD & Agree. (\%) & Jaccard \\
+\midrule
+HTRU2 & CART & 0.2082 & 0.0059 & 99.7598 & 1.0000 \\
+HTRU2 & Spline & 0.4306 & 0.0129 & 99.6201 & 0.9429 \\
+UCI\_HAR & CART & 2.0333 & 0.2616 & 91.6789 & 0.2469 \\
+UCI\_HAR & Spline & 1.0984 & 0.0673 & 99.3995 & 0.3667 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,37 @@
+dataset,family,candidate_id,evaluation,level,spearman
+HTRU2,CART,T6_m10,validation,feature,0.7619047619047621
+HTRU2,CART,T6_m10,validation,correlation,0.6571428571428573
+HTRU2,CART,T6_m10,validation,physical,0.9999999999999999
+HTRU2,CART,T6_m10,test,feature,0.7619047619047621
+HTRU2,CART,T6_m10,test,correlation,0.6
+HTRU2,CART,T6_m10,test,physical,0.9999999999999999
+HTRU2,CART,T6_m10,bootstrap stability,correlation,0.9885714285714287
+HTRU2,CART,T6_m10,bootstrap stability,feature,0.9603174603174602
+HTRU2,CART,T6_m10,bootstrap stability,physical,0.9999999999999999
+HTRU2,Spline,S006_a0p1,validation,feature,0.6107893935757621
+HTRU2,Spline,S006_a0p1,validation,correlation,0.8986451052612952
+HTRU2,Spline,S006_a0p1,validation,physical,0.9999999999999999
+HTRU2,Spline,S006_a0p1,test,feature,0.6107893935757621
+HTRU2,Spline,S006_a0p1,test,correlation,0.8986451052612952
+HTRU2,Spline,S006_a0p1,test,physical,0.9999999999999999
+HTRU2,Spline,S006_a0p1,bootstrap stability,correlation,0.9639627040929049
+HTRU2,Spline,S006_a0p1,bootstrap stability,feature,0.8935742971887549
+HTRU2,Spline,S006_a0p1,bootstrap stability,physical,0.9999999999999999
+UCI_HAR,CART,T4_m20,validation,feature,0.3060706784776759
+UCI_HAR,CART,T4_m20,validation,correlation,0.43185037982692875
+UCI_HAR,CART,T4_m20,validation,physical,0.8483865257117611
+UCI_HAR,CART,T4_m20,test,feature,0.3057488623011013
+UCI_HAR,CART,T4_m20,test,correlation,0.4314039381253637
+UCI_HAR,CART,T4_m20,test,physical,0.8458311446102196
+UCI_HAR,CART,T4_m20,bootstrap stability,correlation,0.44693098523315766
+UCI_HAR,CART,T4_m20,bootstrap stability,feature,0.3424165449574881
+UCI_HAR,CART,T4_m20,bootstrap stability,physical,0.7431187244919006
+UCI_HAR,Spline,S040_a0p1,validation,feature,0.36553790363574906
+UCI_HAR,Spline,S040_a0p1,validation,correlation,0.47101918521426467
+UCI_HAR,Spline,S040_a0p1,validation,physical,0.893900062281117
+UCI_HAR,Spline,S040_a0p1,test,feature,0.3650136852202347
+UCI_HAR,Spline,S040_a0p1,test,correlation,0.47232110810091676
+UCI_HAR,Spline,S040_a0p1,test,physical,0.8614400041535906
+UCI_HAR,Spline,S040_a0p1,bootstrap stability,correlation,0.4625851335433013
+UCI_HAR,Spline,S040_a0p1,bootstrap stability,feature,0.3958826649613909
+UCI_HAR,Spline,S040_a0p1,bootstrap stability,physical,0.775473646445124

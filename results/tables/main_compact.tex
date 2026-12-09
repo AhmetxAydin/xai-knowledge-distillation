@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Held-out test results; size is leaves for CART and functions for spline. Teacher fidelity is not applicable.}
+\label{tab:main-compact}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Dataset & Model & Size & Acc. (\%) & Bal. acc. (\%) & Agree. (\%) & Prob. RMSE & Logit RMSE & SHAP rho \\
+\midrule
+HTRU2 & CART & 128.0000 & 97.6816 & 90.6104 & 99.7765 & 0.0180 & 0.1935 & 0.7619 \\
+HTRU2 & Spline & 6.0000 & 97.6816 & 89.5468 & 99.6089 & 0.0287 & 0.4353 & 0.6108 \\
+HTRU2 & Teacher & -- & 97.6816 & 90.2115 & -- & -- & -- & -- \\
+UCI\_HAR & CART & 32.0000 & 84.2105 & 84.0012 & 86.6619 & 0.2672 & 2.0722 & 0.3057 \\
+UCI\_HAR & Spline & 40.0000 & 96.6835 & 96.8377 & 97.1161 & 0.0916 & 0.9709 & 0.3650 \\
+UCI\_HAR & Teacher & -- & 96.6835 & 97.1058 & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
