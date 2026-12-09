@@ -1,0 +1,122 @@
+{
+  "sources": {
+    "HTRU2": {
+      "url": "https://archive.ics.uci.edu/static/public/372/htru2.zip",
+      "doi": "10.24432/C5DK6R",
+      "sha256": "ba442c076dd22a8952700f26e38499fc1806037dcf7bea0e125e6bfba393f379",
+      "bytes": 1563015,
+      "downloaded_utc": "2026-12-09T15:25:31.889408+00:00"
+    },
+    "UCI_HAR": {
+      "url": "https://archive.ics.uci.edu/static/public/240/human+activity+recognition+using+smartphones.zip",
+      "doi": "10.24432/C54S4K",
+      "sha256": "c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031",
+      "bytes": 61005872,
+      "downloaded_utc": "2026-12-09T15:25:36.686564+00:00"
+    }
+  },
+  "preparation": {
+    "HTRU2": {
+      "rows": 17898,
+      "original_features": 8,
+      "retained_features": 8,
+      "constant_features": [],
+      "duplicate_features": [],
+      "cross_split_exact_feature_groups_after_cleaning": 0,
+      "split_counts": {
+        "train": {
+          "0": 9742,
+          "1": 996
+        },
+        "validation": {
+          "0": 3274,
+          "1": 306
+        },
+        "test": {
+          "0": 3243,
+          "1": 337
+        }
+      }
+    },
+    "UCI_HAR": {
+      "rows": 4672,
+      "original_features": 561,
+      "retained_features": 540,
+      "constant_features": [],
+      "duplicate_features": [
+        "f206__tBodyAccMag-sma()",
+        "f214__tGravityAccMag-mean()",
+        "f215__tGravityAccMag-std()",
+        "f216__tGravityAccMag-mad()",
+        "f217__tGravityAccMag-max()",
+        "f218__tGravityAccMag-min()",
+        "f219__tGravityAccMag-sma()",
+        "f220__tGravityAccMag-energy()",
+        "f221__tGravityAccMag-iqr()",
+        "f222__tGravityAccMag-entropy()",
+        "f223__tGravityAccMag-arCoeff()1",
+        "f224__tGravityAccMag-arCoeff()2",
+        "f225__tGravityAccMag-arCoeff()3",
+        "f226__tGravityAccMag-arCoeff()4",
+        "f232__tBodyAccJerkMag-sma()",
+        "f245__tBodyGyroMag-sma()",
+        "f258__tBodyGyroJerkMag-sma()",
+        "f508__fBodyAccMag-sma()",
+        "f521__fBodyBodyAccJerkMag-sma()",
+        "f534__fBodyBodyGyroMag-sma()",
+        "f547__fBodyBodyGyroJerkMag-sma()"
+      ],
+      "cross_split_exact_feature_groups_after_cleaning": 0,
+      "split_counts": {
+        "train": {
+          "0": 900,
+          "1": 1569
+        },
+        "validation": {
+          "0": 326,
+          "1": 490
+        },
+        "test": {
+          "0": 496,
+          "1": 891
+        }
+      },
+      "subjects_per_split": {
+        "train": 16,
+        "validation": 5,
+        "test": 9
+      }
+    }
+  },
+  "train_eda": {
+    "HTRU2": {
+      "train_rows": 10738,
+      "train_features": 8,
+      "mean_abs_pearson": 0.4415230336861528,
+      "median_abs_pearson": 0.42462388958469,
+      "pairs_abs_pearson_gt_090": 2,
+      "effective_dimension_participation_ratio": 2.787529728555279,
+      "train_class_counts": {
+        "0": 9742,
+        "1": 996
+      }
+    },
+    "UCI_HAR": {
+      "train_rows": 2469,
+      "train_features": 540,
+      "mean_abs_pearson": 0.2518160011244112,
+      "median_abs_pearson": 0.18945865474580967,
+      "pairs_abs_pearson_gt_090": 878,
+      "effective_dimension_participation_ratio": 8.921798022256096,
+      "train_class_counts": {
+        "0": 900,
+        "1": 1569
+      }
+    }
+  },
+  "limitations": [
+    "HTRU2 does not supply source/observation IDs; non-exact related observations cannot be grouped.",
+    "HAR windows overlap; subject disjointness is enforced, effective independent sample size is smaller than row count.",
+    "Only training-derived cleaning/EDA is used; data sets differ in domain, class balance and sample size."
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "version": "1.0",
+  "teacher": {
+    "family": "XGBoost",
+    "grid": {
+      "n_estimators": [
+        100,
+        200
+      ],
+      "max_depth": [
+        2,
+        4,
+        6
+      ],
+      "reg_lambda": [
+        1.0,
+        5.0
+      ]
+    },
+    "fixed": {
+      "learning_rate": 0.05,
+      "min_child_weight": 3,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "tree_method": "hist",
+      "random_state": 42
+    },
+    "cv_folds": 4,
+    "cv_htru": "StratifiedKFold; group-aware if repeated exact groups",
+    "cv_har": "StratifiedGroupKFold by subject_id",
+    "selection": "minimum mean fold log_loss, tolerance 0.005, smaller max_depth then n_estimators, larger reg_lambda, candidate ID",
+    "tie_tolerance": 0.005,
+    "training": "original train only",
+    "class_weights": "none",
+    "resampling": "none",
+    "early_stopping": false
+  },
+  "data": {
+    "expected": {
+      "HTRU2": {
+        "d": 8,
+        "train": {
+          "0": 9742,
+          "1": 996
+        },
+        "validation": {
+          "0": 3274,
+          "1": 306
+        }
+      },
+      "UCI_HAR": {
+        "d": 540,
+        "train": {
+          "0": 900,
+          "1": 1569
+        },
+        "validation": {
+          "0": 326,
+          "1": 490
+        }
+      }
+    },
+    "test_policy": "No test reads until final locked evaluation; no validation-based teacher selection"
+  },
+  "seed": 42,
+  "threshold": 0.5,
+  "rq1": "Global explanation agreement at comparable predictive fidelity; attribution-method dependence",
+  "rq2": "Complexity-fidelity-explanation trade-off across moderate/high dimensional tasks",
+  "distillation": {
+    "target": "raw margin/logit",
+    "loss": "MSE",
+    "student_probability": "sigmoid"
+  },
+  "cart": {
+    "leaf_depth_pairs": [
+      [
+        4,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        16,
+        5
+      ],
+      [
+        32,
+        6
+      ],
+      [
+        64,
+        8
+      ],
+      [
+        128,
+        10
+      ]
+    ],
+    "min_samples_leaf": [
+      5,
+      10,
+      20
+    ]
+  },
+  "spline": {
+    "degree": 3,
+    "n_knots": 5,
+    "knots": "quantile",
+    "alpha": [
+      0.1,
+      1,
+      10,
+      100
+    ],
+    "extrapolation": "constant",
+    "interaction": false,
+    "feature_budgets": {
+      "HTRU2": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "UCI_HAR": [
+        5,
+        10,
+        20,
+        40,
+        80,
+        540
+      ]
+    },
+    "ranking": "full additive training model mean absolute centered effect; no teacher SHAP selection",
+    "selection": "validation logit RMSE within capacity; implementation details to be fixed before student training"
+  },
+  "fidelity": {
+    "metrics": [
+      "class_agreement",
+      "probability_rmse",
+      "logit_rmse",
+      "logit_nrmse"
+    ],
+    "matching_probability_rmse_tolerance": 0.01,
+    "matching_split": "validation"
+  },
+  "explanations": {
+    "teacher": "TreeSHAP",
+    "model_output": "raw",
+    "feature_perturbation": "interventional",
+    "background_n": 100,
+    "background_seed": 42,
+    "top_k": {
+      "HTRU2": [
+        1,
+        3,
+        5
+      ],
+      "UCI_HAR": [
+        5,
+        10,
+        20,
+        50
+      ]
+    },
+    "rank_metrics": [
+      "spearman",
+      "kendall_tau_b",
+      "top_k_overlap"
+    ],
+    "grouping": "complete linkage on 1-abs(Pearson), threshold 0.10, train only"
+  },
+  "stability": {
+    "student_bootstrap_repeats": 10,
+    "teacher_frozen": true,
+    "HTRU2": "stratified row bootstrap",
+    "UCI_HAR": "subject bootstrap",
+    "final_paired_bootstrap_repeats": 1000
+  },
+  "notes": [
+    "Protocol specified after pilot, before teacher CV; not preregistration before pilot.",
+    "Teacher tie-break on reg_lambda specified before training.",
+    "Downstream implementation details must be fixed before their respective experiments; no test-based changes.",
+    "No PCE claim for spline; optional experiments separate."
+  ]
+}
